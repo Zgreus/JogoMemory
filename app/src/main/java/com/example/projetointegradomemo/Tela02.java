@@ -5,41 +5,48 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class Tela02 extends AppCompatActivity implements View.OnClickListener {
 
     private Button btn;
     private EditText caixaNome;
+    private EditText caixaIdade;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_tela02);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        // Ligando os componentes
         caixaNome = findViewById(R.id.editTextText);
+        caixaIdade = findViewById(R.id.editTextText2);
         btn = findViewById(R.id.button2);
+
         btn.setOnClickListener(this);
     }
 
     @Override
     public void onClick(View v) {
-        if(v == btn){
-            Intent i = new Intent(this, Tela03.class);
-            Bundle caixa = new Bundle();
-            caixa.putString("nome", caixaNome.getText().toString());
-            i.putExtras(caixa);
-            startActivity(i);
+
+        String nome = caixaNome.getText().toString().trim();
+        String idade = caixaIdade.getText().toString().trim();
+
+        // Validação dos campos
+        if (nome.isEmpty() || idade.isEmpty()) {
+            Toast.makeText(this, "Preencha nome e idade!", Toast.LENGTH_SHORT).show();
+            return;
         }
 
+        // Enviando dados para Tela03
+        Intent i = new Intent(this, Tela03.class);
+        i.putExtra("nome", nome);
+        i.putExtra("idade", idade);
+
+        startActivity(i);
     }
 }

@@ -46,6 +46,11 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
         img2 = findViewById(R.id.imageView3);
         img3 = findViewById(R.id.imageView4);
         img4 = findViewById(R.id.imageView5);
+        img1.setEnabled(false);
+        img2.setEnabled(false);
+        img3.setEnabled(false);
+        img4.setEnabled(false);
+
         lista = new ArrayList<Integer>();
         lista.add(R.drawable.ic_action_name_3);
         lista.add(R.drawable.ic_action_name_3);
@@ -156,6 +161,10 @@ public class Tela03 extends AppCompatActivity implements View.OnClickListener, R
         img2.setImageResource(R.drawable.ic_action_name_2);
         img3.setImageResource(R.drawable.ic_action_name_2);
         img4.setImageResource(R.drawable.ic_action_name_2);
+        img1.setEnabled(true);
+        img2.setEnabled(true);
+        img3.setEnabled(true);
+        img4.setEnabled(true);
 
 
 
